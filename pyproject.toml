@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "character-reference-review"
+version = "0.1.0"
+description = "Fixed-view 3D character comparison with silhouette, landmark and part overlays."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "khrtz" }]
+keywords = ["3d","blender","character-design","visual-regression","python"]
+dependencies = ["numpy>=1.26","pillow>=10.4","scipy>=1.12"]
+
+[project.scripts]
+character-reference-review = "character_reference_review.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "ruff>=0.11,<1"]
+
+[project.urls]
+Repository = "https://github.com/khrtz/character-reference-review"
+Issues = "https://github.com/khrtz/character-reference-review/issues"
+Releases = "https://github.com/khrtz/character-reference-review/releases"
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/examples", "/tests", "/docs", "/README.md", "/README.en.md", "/LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
